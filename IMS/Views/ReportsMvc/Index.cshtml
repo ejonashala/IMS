@@ -1,0 +1,72 @@
+﻿@model List<IMS.Models.Product>
+@using IMS.Services.Interfaces
+@inject ITranslationService T
+
+@{
+    ViewData["Title"] = "Reports";
+    Layout = "_DashboardLayout";
+}
+
+<link rel="stylesheet" href="~/css/reports.css" asp-append-version="true" />
+
+<h1>@T.T("Reports")</h1>
+
+<div class="reports-page">
+    <div class="table-card report-table" style="margin-bottom:30px;">
+        <h3>@T.T("Produktet me stok të ulët")</h3>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>@T.T("Produkt")</th>
+                    <th>@T.T("Kategori")</th>
+                    <th>@T.T("Stok")</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var p in Model.Where(x => x.Stock <= 10))
+                {
+                    <tr>
+                        <td>@p.Name</td>
+                        <td>@p.Category?.Name</td>
+                        <td>
+                            <span class="stock-badge"> @p.Stock </span>
+                        </td>
+                    </tr>
+                }
+
+                @if (!Model.Any(x => x.Stock <= 10))
+                {
+                    <tr>
+                        <td colspan="3" style="text-align:center;color:#6b7280;">
+                            @T.T("Nuk ka produkte me stok të ulët")
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+    <div class="table-card report-table">
+        <h3>@T.T("Numri i produkteve për kategori")</h3>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>@T.T("Kategoria")</th>
+                    <th>@T.T("Numri i produkteve")</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var g in Model
+                                .GroupBy(p => p.Category != null ? p.Category.Name : "Pa kategori"))
+                {
+                    <tr>
+                        <td>@g.Key</td>
+                        <td>@g.Count()</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

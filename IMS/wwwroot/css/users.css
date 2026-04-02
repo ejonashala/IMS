@@ -1,0 +1,310 @@
+﻿/* =========================================
+   USERS PAGE
+   ========================================= */
+
+.users-page {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* Avatar */
+.user-avatar {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #ec6e93;
+}
+
+/* Role badge */
+.user-role {
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+    .user-role.admin {
+        background: rgba(236, 110, 147, 0.18);
+        color: #ec6e93;
+    }
+
+    .user-role.user {
+        background: rgba(99, 102, 241, 0.18);
+        color: #6366f1;
+    }
+
+/* Table */
+.users-table th {
+    text-align: left;
+}
+
+.users-table .align-right {
+    text-align: right;
+}
+
+/* Buttons (edit/delete) */
+.icon-btn {
+    background: white;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    padding: 6px;
+    cursor: pointer;
+    margin-left: 6px;
+    transition: all .15s ease;
+}
+
+    .icon-btn i {
+        font-size: 14px;
+    }
+
+    .icon-btn:hover {
+        background: #f1f5f9;
+    }
+
+    .icon-btn.edit:hover {
+        color: #6366f1;
+    }
+
+    .icon-btn.delete:hover {
+        color: #dc2626;
+    }
+
+/* Modal form styling */
+.ims-form .form-group {
+    margin-bottom: 14px;
+    display: flex;
+    flex-direction: column;
+}
+
+    .ims-form .form-group label {
+        font-size: 13px;
+        font-weight: 600;
+        margin-bottom: 4px;
+    }
+
+    .ims-form .form-group input,
+    .ims-form .form-group select {
+        border: 1px solid #d1d5db;
+        padding: 8px 10px;
+        border-radius: 6px;
+        font-size: 13px;
+    }
+
+        .ims-form .form-group input:focus,
+        .ims-form .form-group select:focus {
+            border-color: #ec6e93;
+            outline: none;
+        }
+
+.warning-box {
+    background: #fff3cd;
+    border: 1px solid #ffeeba;
+    color: #856404;
+    padding: 14px 16px;
+    border-radius: 10px;
+    margin: 16px 0;
+    font-size: 14px;
+    line-height: 1.4;
+}
+
+
+/* Dark mode */
+body.dark-mode .user-avatar {
+    border-color: #ec6e93;
+}
+
+body.dark-mode .icon-btn {
+    background: #020617;
+    border-color: #1f2937;
+    color: #e5e7eb;
+}
+
+    body.dark-mode .icon-btn:hover {
+        background: #1f2937;
+    }
+
+body.dark-mode .ims-form input,
+body.dark-mode .ims-form select {
+    background: #020617;
+    border-color: #374151;
+    color: #e5e7eb;
+}
+
+/* Modal Overlay */
+.ims-modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.4);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+}
+
+/* Modal Box */
+.ims-modal {
+    background: #fff;
+    width: 420px;
+    border-radius: 10px;
+    padding: 0;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+    animation: fadeIn 0.25s ease-out;
+}
+
+/* Header */
+.ims-modal-header {
+    padding: 16px;
+    border-bottom: 1px solid #eee;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+    .ims-modal-header h3 {
+        margin: 0;
+    }
+
+.ims-close {
+    background: transparent;
+    border: none;
+    font-size: 24px;
+    cursor: pointer;
+}
+
+/* Body */
+.ims-modal-body {
+    padding: 16px;
+}
+
+    .ims-modal-body .form-group {
+        margin-bottom: 14px;
+    }
+
+/* Footer */
+.ims-modal-footer {
+    padding: 14px;
+    border-top: 1px solid #eee;
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+    .ims-modal-footer .btn {
+        padding: 8px 16px;
+        border-radius: 6px;
+        cursor: pointer;
+    }
+
+        .ims-modal-footer .btn.primary {
+            background: #ff5f8a;
+            color: #fff;
+        }
+
+        .ims-modal-footer .btn.cancel-btn {
+            background: #ddd;
+        }
+
+/* Animation */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: scale(0.97);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* Readonly / disabled input */
+.input-disabled {
+    background: #f3f4f6;
+    color: #6b7280; 
+    cursor: not-allowed;
+    border: 1px solid #e5e7eb;
+}
+
+    .input-disabled:focus {
+        outline: none;
+        box-shadow: none;
+    }
+
+
+
+
+/*user toolbar*/
+.users-toolbar {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 22px;
+}
+
+/* search */
+
+.search-input {
+    padding: 10px 14px;
+    border-radius: 12px;
+    border: 1px solid #d1d5db;
+    width: 240px;
+    font-size: 14px;
+}
+
+.search-btn {
+    background: #3b82f6;
+    color: #ffffff;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    box-shadow: 0 4px 10px rgba(59,130,246,0.35);
+    transition: background .15s ease, transform .15s ease;
+}
+
+    .search-btn:hover {
+        background: #2563eb;
+        transform: translateY(-1px);
+    }
+
+
+/* ===============================
+   USERS TABLE – MOBILE FIX
+   =============================== */
+
+@media (max-width: 768px) {
+
+    /* tabela scrollon horizontalisht */
+    .table-card {
+        overflow-x: auto;
+        padding: 16px;
+    }
+
+        .table-card table {
+            min-width: 520px;
+        }
+
+        /* fshehim kolonën ID */
+        .table-card th:first-child,
+        .table-card td:first-child {
+            display: none;
+        }
+
+        /* Email – tekst më i vogël */
+        .table-card td:nth-child(3) {
+            font-size: 13px;
+            color: var(--muted);
+        }
+
+    .actions {
+        gap: 6px;
+    }
+}

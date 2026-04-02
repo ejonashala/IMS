@@ -1,0 +1,205 @@
+﻿@using IMS.Services.Interfaces
+@inject ITranslationService T
+
+@{
+    var lang = Context.Session.GetString("Language") ?? "sq";
+}
+
+<!DOCTYPE html>
+<html lang="@lang">
+<head>
+
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - IMS Dashboard</title>
+
+    <link rel="stylesheet" href="~/css/dashboard.css" asp-append-version="true" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css" />
+
+</head>
+
+@{
+    var theme = Context.Session.GetString("Theme");
+    var bodyClass = theme == "dark" ? "dark-mode" : "";
+}
+
+<body class="@bodyClass">
+
+
+    <div id="dashboardMainContainer">
+
+        <!-- SIDEBAR -->
+        <div class="dashboard_sidebar">
+
+            <div class="dashboard_logo">
+                <i class="fa fa-cube"></i> IMS
+            </div>
+
+            <div class="dashboard_sidebar_user">
+
+                @{
+                    var photoUrl = Context.Session.GetString("PhotoUrl")
+                    ?? "/images/users/user.png";
+                }
+
+                <img src="@photoUrl"
+                     class="sidebar-profile-img"
+                     alt="Profile"
+                     onerror="this.onerror=null;this.src='/images/users/user.png';"
+                     onclick="openPhotoModal()" />
+
+
+                <span class="sidebar_user_name">
+                    @Context.Session.GetString("UserName")
+                </span>
+
+            </div>
+
+
+            <div class="dashboard_sidebar_menus">
+                <ul class="dashboard_menu_lists">
+
+                    <li>
+                        <a asp-controller="Dashboard" asp-action="Index">
+                            <i class="fa fa-home"></i> @T.T("dashboard")
+                        </a>
+                    </li>
+
+                    <li>
+                        <a asp-controller="ProductsMvc" asp-action="Index">
+                            <i class="fa fa-cube"></i> @T.T("products")
+                        </a>
+                    </li>
+
+                    <li>
+                        <a asp-controller="CategoriesMvc" asp-action="Index">
+                            <i class="fa fa-tags"></i> @T.T("categories")
+                        </a>
+                    </li>
+                    
+                    @if (Context.Session.GetString("UserRole") == "Manager")
+                    {
+                        <li>
+                            <a asp-controller="UsersMvc" asp-action="Index">
+                                <i class="fa fa-users"></i> @T.T("users")
+                            </a>
+                        </li>
+                    }
+
+
+                    <li>
+                        <a asp-controller="ReportsMvc" asp-action="Index">
+                            <i class="fa fa-line-chart"></i> @T.T("reports")
+                        </a>
+                    </li>
+
+                    <li>
+                        <a asp-controller="SettingsMvc" asp-action="Index">
+                            <i class="fa fa-gear"></i> @T.T("settings")
+                        </a>
+                    </li>
+
+                </ul>
+            </div>
+
+        </div>
+
+        <!-- MAIN CONTENT -->
+        <div class="dashboard_content_container">
+
+            <button class="sidebar-toggle" onclick="toggleSidebar()">
+                <i class="fa fa-bars"></i>
+            </button>
+
+            <div class="dashboard_topNav">
+                <div></div>
+                <div class="topnav_right">
+                    <div class="logoutBtn">
+                        <a id="logoutBtn" href="/Account/Logout">@T.T("logout")</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="dashboard_content">
+                <div class="dashboard_content_main">
+                    @RenderBody()
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- PROFILE PHOTO MODAL -->
+    <div id="photoModal" class="photo-modal-overlay">
+
+        <div class="photo-modal">
+
+            <!-- Close -->
+            <button class="modal-close" onclick="closePhotoModal()">×</button>
+
+            <!-- Preview -->
+            <div class="photo-preview-box">
+
+                <img id="profilePhotoPreview"
+                     src="@(
+                     string.IsNullOrEmpty(Context.Session.GetString("PhotoUrl"))
+                         ? "/images/users/default.png"
+                         : Context.Session.GetString("PhotoUrl")
+                     )"
+                     onerror="this.src='/images/users/default.png'"
+                     alt="Profile Photo" />
+
+
+                <button class="remove-photo-btn"
+                        type="button"
+                        onclick="removePhotoUI()"
+                        title="Hiq foton">
+                    ×
+                </button>
+
+            </div>
+
+            <!-- STEP 1 -->
+            <div class="photo-actions" id="photoActionInitial">
+                <button class="photo-btn" onclick="triggerFileUpload()">Ngarko Foto</button>
+                <button class="photo-btn" onclick="showUrlInput()">Vendos URL</button>
+            </div>
+
+            <!-- URL INPUT -->
+            <div class="photo-url-box" id="photoUrlBox">
+                <input type="text"
+                       id="photoUrlInput"
+                       placeholder="Vendos URL e fotos..." />
+            </div>
+
+            <div class="url-warning" id="urlWarning"></div>
+
+            <!-- OK / CANCEL -->
+            <div class="modal-actions" id="photoActionConfirm">
+                <button class="btn primary" onclick="confirmPhoto()">OK</button>
+                <button class="btn-cancel" onclick="cancelPhotoChange()">Anulo</button>
+            </div>
+
+            <!-- FILE INPUT -->
+            <input type="file"
+                   id="profilePhotoInput"
+                   accept="image/*"
+                   hidden
+                   onchange="onFileSelected(this)" />
+        </div>
+
+    </div>
+
+
+    @RenderSection("Scripts", required: false)
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script src="~/js/profile-photo.js"></script>
+    <script src="~/js/crud-modal.js"></script>
+    <script src="~/js/product-image.js"></script>
+    <script src="~/js/settings.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,33 @@
+﻿@model IMS.Models.Category
+@using IMS.Services.Interfaces
+@inject ITranslationService T
+
+<div class="simple-form" style="max-width:420px;">
+
+    <form asp-action="Edit"
+          method="post"
+          onsubmit="submitCrudForm(this); return false;">
+
+        <input type="hidden" asp-for="Id" />
+
+        <div class="form-group">
+            <label>@T.T("Emri i kategorisë")</label>
+            <input asp-for="Name" required />
+            <span asp-validation-for="Name" class="field-error"></span>
+        </div>
+
+        <div class="form-actions">
+
+            <button type="button"
+                    class="btn-cancel"
+                    onclick="closeCrudModal()">
+                @T.T("Anulo")
+            </button>
+
+            <button type="submit" class="btn-save">@T.T("Ruaj Ndryshimet")</button>
+        </div>
+
+    </form>
+</div>
+
+    

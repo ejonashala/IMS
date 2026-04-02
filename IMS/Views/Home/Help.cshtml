@@ -1,0 +1,162 @@
+﻿@{
+    ViewData["Title"] = "IMS Help & Policies";
+    Layout = "_HelpLayout";
+}
+
+<div class="help-hero">
+    <div class="help-hero-inner">
+        <a class="back-home" href="/Home/Index">
+            <i class="fa fa-arrow-left"></i> Back to Homepage
+        </a>
+        <h1>IMS • Help & Policies</h1>
+        <p>Find answers, downloads, contacts, and legal information in one place.</p>
+    </div>
+</div>
+
+<div class="help-wrap">
+
+    <div id="contact" class="help-card">
+        <h2>Contact</h2>
+        <p>Reach us at <a href="mailto:support@ims.com">support@ims.com</a> or +355 44 000 000.</p>
+        <a class="help-btn" href="mailto:support@ims.com">Email Support</a>
+    </div>
+
+    <div id="support" class="help-card">
+        <h2>Support</h2>
+        <p>Browse FAQs, how-to guides, and troubleshooting for common inventory workflows.</p>
+        <ul>
+            <li>Creating products & categories</li>
+            <li>Importing stock from CSV</li>
+            <li>User roles & permissions</li>
+        </ul>
+        <a class="help-btn" href="#">Open Knowledge Base</a>
+    </div>
+
+    <div id="download" class="help-card">
+        <h2>Download</h2>
+        <p>Get our desktop and mobile apps to manage inventory on the go.</p>
+        <div class="help-grid">
+            <a class="help-btn" href="#" target="_blank">Windows</a>
+            <a class="help-btn" href="#" target="_blank">macOS</a>
+            <a class="help-btn" href="#" target="_blank">Android</a>
+            <a class="help-btn" href="#" target="_blank">iOS</a>
+        </div>
+    </div>
+
+    <div id="press" class="help-card">
+        <h2>Press</h2>
+        <p>Press kit, logos, and brand guidelines for mentions and media coverage.</p>
+        <a class="help-btn" href="#" target="_blank">Press Kit</a>
+    </div>
+
+    <div id="privacy" class="help-card">
+        <h2>Privacy Policy</h2>
+        <p>We respect your privacy. Learn how IMS collects and processes data to operate its services.</p>
+        <a class="help-btn" href="#" target="_blank">View Policy</a>
+    </div>
+
+</div>
+
+@section Styles {
+    <style>
+        .help-hero {
+            background: #f685a2;
+            color: #fff;
+            padding: 50px 20px;
+            text-align: center;
+            position: relative;
+        }
+
+        .help-hero-inner {
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .back-home {
+            position: absolute;
+            left: 0;
+            top: 0;
+            transform: translateY(-10px);
+            background: transparent;
+            color: #fff;
+            border: 2px solid #fff;
+            padding: 8px 14px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+            .back-home:hover {
+                background: #fff;
+                color: #f685a2;
+            }
+
+        @@media (max-width:700px) {
+            .back-home
+
+        {
+            position: static;
+            transform: none;
+            display: inline-block;
+            margin-bottom: 10px;
+        }
+
+        }
+
+        .help-wrap {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .help-card {
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,.06);
+            padding: 24px;
+            margin-bottom: 18px;
+        }
+
+            .help-card h2 {
+                margin: 0 0 10px 0;
+                color: #f685a2;
+            }
+
+            .help-card p {
+                color: #555;
+                line-height: 1.6;
+            }
+
+        .help-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+        }
+
+        @@media(max - width:700px) {
+            .help-grid
+
+        {
+            grid-template-columns: 1fr;
+        }
+
+        }
+
+        .help-btn {
+            display: inline-block;
+            margin-top: 10px;
+            border: 2px solid #f685a2;
+            color: #f685a2;
+            padding: 8px 14px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+            .help-btn:hover {
+                background: #f685a2;
+                color: #fff;
+            }
+    </style>
+}

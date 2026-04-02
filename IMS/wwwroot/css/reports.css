@@ -1,0 +1,61 @@
+﻿/* REPORTS – UNIFIED TABLE STYLE  */
+
+.reports-page .report-table {
+    background: var(--panel);
+    border-radius: 16px;
+    padding: 22px 26px;
+    box-shadow: 0 6px 20px rgba(15,23,42,0.06);
+}
+
+    /* Table */
+    .reports-page .report-table table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 14px;
+    }
+
+    /* Header */
+    .reports-page .report-table thead th {
+        padding: 10px 12px;
+        background: var(--bg);
+        color: var(--text);
+        font-weight: 600;
+        border-bottom: 1px solid var(--line);
+        text-transform: uppercase;
+        font-size: 12px;
+    }
+
+    /* Body */
+    .reports-page .report-table tbody td {
+        padding: 10px 12px;
+        border-bottom: 1px solid var(--line);
+        color: var(--text);
+    }
+
+    .reports-page .report-table tbody tr {
+        transition: background 0.15s ease;
+    }
+
+    /* Hover */
+    .reports-page .report-table tbody tr:hover {
+        background: var(--bg);
+    }
+
+    /* Alignment */
+    .reports-page .report-table td:last-child,
+    .reports-page .report-table th:last-child {
+        text-align: right;
+    }
+
+/* Stock badge */
+.stock-badge {
+    background: rgba(239, 68, 68, 0.18);
+    color: #ef4444;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    display: inline-block;
+    min-width: 32px;
+    text-align: center;
+}

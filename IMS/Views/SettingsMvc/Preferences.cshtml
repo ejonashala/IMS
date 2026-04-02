@@ -1,0 +1,109 @@
+﻿@using IMS.Services.Interfaces
+@inject ITranslationService T
+
+@{
+    ViewData["Title"] = "Cilësimet – Preferencat";
+    Layout = "_DashboardLayout";
+}
+
+
+<link rel="stylesheet" href="~/css/settings.css" asp-append-version="true" />
+
+<div class="settings-page">
+
+    <h1 class="settings-title">
+        <i class="fa fa-cog"></i> @T.T("Cilësimet")
+    </h1>
+
+    <!-- TABS -->
+    <div class="settings-tabs">
+        <a asp-action="Index"
+           class="settings-tab @(ViewData["ActiveTab"]?.ToString() == "Account" ? "active" : "")">
+            @T.T("Llogaria")
+        </a>
+
+        <a asp-action="Preferences"
+           class="settings-tab @(ViewData["ActiveTab"]?.ToString() == "Preferences" ? "active" : "")">
+            @T.T("Preferencat")
+        </a>
+
+        <a asp-action="ChangePassword"
+           class="settings-tab @(ViewData["ActiveTab"]?.ToString() == "ChangePassword" ? "active" : "")">
+            @T.T("Fjalëkalimi")
+        </a>
+    </div>
+
+    @{
+        var currentTheme = Context.Session.GetString("Theme") ?? "light";
+    }
+
+    <!-- CONTENT -->
+    <div class="settings-card">
+
+        <h3 class="settings-section-title">
+            @T.T("Preferencat")
+        </h3>
+
+        <div class="preferences-grid">
+
+            <!-- Tema -->
+            <div class="preference-card">
+                <div>
+                    <strong>@T.T("Tema")</strong>
+                    <p>@T.T("Zgjidh pamjen e aplikacionit")</p>
+                </div>
+
+                <div class="theme-toggle">
+
+                    <form asp-action="SetTheme" method="post">
+                        <input type="hidden" name="theme" value="light" />
+                        <button type="submit"
+                                class="theme-btn @(currentTheme == "light" ? "active" : "")">
+                            @T.T("Light")
+                        </button>
+                    </form>
+
+                    <form asp-action="SetTheme" method="post">
+                        <input type="hidden" name="theme" value="dark" />
+                        <button type="submit"
+                                class="theme-btn-dark @(currentTheme == "dark" ? "active" : "")">
+                            @T.T("Dark")
+                        </button>
+                    </form>
+
+                </div>
+            </div>
+
+            <!-- Gjuha (do e bëjmë në hapin tjetër) -->
+            <div class="preference-card">
+                <div>
+                    <strong>@T.T("Gjuha")</strong>
+                    <p>@T.T("Ndrysho gjuhën e ndërfaqes")</p>
+                </div>
+
+                @{
+                    var lang = ViewBag.Language as string ?? "sq";
+                }
+
+                <form asp-action="ChangeLanguage" method="post">
+                    <select name="language"
+                            class="language-select"
+                            onchange="this.form.submit()">
+
+                        <option value="sq" selected="@(lang == "sq")">
+                            @T.T("Shqip")
+                        </option>
+                        <option value="en" selected="@(lang == "en")">
+                            @T.T("English")
+                        </option>
+
+                    </select>
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

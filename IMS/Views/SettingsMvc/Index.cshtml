@@ -1,0 +1,146 @@
+﻿@model IMS.Models.ViewModels.AccountSettingsViewModel
+@using IMS.Services.Interfaces
+@inject ITranslationService T
+
+@{
+    ViewData["Title"] = "Cilësimet – Llogaria";
+    Layout = "_DashboardLayout";
+}
+
+<link rel="stylesheet" href="~/css/settings.css" asp-append-version="true" />
+
+
+<div class="settings-page">
+
+    <h1 class="settings-title">
+        <i class="fa fa-cog"></i> @T.T("Cilësimet")
+    </h1>
+
+    <!-- TABS -->
+    <div class="settings-tabs">
+        <a asp-action="Index"
+           class="settings-tab @(ViewData["ActiveTab"]?.ToString() == "Account" ? "active" : "")">
+            @T.T("Llogaria")
+        </a>
+
+        <a asp-action="Preferences"
+           class="settings-tab @(ViewData["ActiveTab"]?.ToString() == "Preferences" ? "active" : "")">
+            @T.T("Preferencat")
+        </a>
+
+        <a asp-action="ChangePassword"
+           class="settings-tab @(ViewData["ActiveTab"]?.ToString() == "ChangePassword" ? "active" : "")">
+            @T.T("Fjalëkalimi")
+        </a>
+    </div>
+
+
+
+    <!-- CONTENT -->
+    <div class="settings-card">
+
+        <h3 class="settings-section-title">
+            <i class="fa fa-user"></i> @T.T("Të dhënat e llogarisë")
+        </h3>
+
+     
+        <form class="settings-form" asp-action="Index" method="post">
+            @Html.AntiForgeryToken()
+
+            <div class="form-grid">
+                <div class="form-group">
+                    <label>@T.T("Emri")</label>
+                    <input asp-for="Name" type="text" />
+                    <span asp-validation-for="Name" style="color:#dc2626; font-size:13px;"></span>
+                </div>
+
+                <div class="form-group">
+                    <label>Email</label>
+                    <input asp-for="Email" type="email" readonly class="input-disabled" />
+                    <small>@T.T("Email-i aktualisht nuk ndryshohet nga këtu").</small>
+                </div>
+            </div>
+
+            @if (TempData["ProfileSuccess"] != null)
+            {
+                <div class="settings-success">
+                    @TempData["ProfileSuccess"]
+                </div>
+            }
+
+
+            <button type="submit" class="btn-save">
+                @T.T("Ruaj Ndryshimet")
+            </button>
+
+        </form>
+
+    </div>
+
+    <div class="settings-card danger-zome">
+
+        <div class="danger-header">
+            <i class="fa fa-exclamation-triangle"></i>
+            <h3>@T.T("Fshij llogarinë")</h3>
+        </div>
+
+        <p class="danger-text">
+            @T.T("Ky veprim është i pakthyeshëm").
+            @T.T("Të gjitha të dhënat tuaja do të fshihen përgjithmonë").
+        </p>
+
+        <div class="danger-actions">
+            <form asp-action="DeleteMyAccount"
+                  method="post"
+                  onsubmit="return confirm('A jeni i sigurt që doni të fshini llogarinë tuaj? Ky veprim nuk mund të kthehet.');">
+                @Html.AntiForgeryToken()
+
+                <button type="button"
+                        class="btn-danger-soft"
+                        onclick="openDeleteAccountModal()">
+                    @T.T("Fshij llogarinë time")
+                </button>
+
+            </form>
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- DELETE ACCOUNT MODAL -->
+<div id="deleteAccountModal" class="modal-overlay">
+
+    <div class="modal-box danger-modal">
+
+        <button class="modal-close" onclick="closeDeleteAccountModal()">×</button>
+
+        <div class="modal-icon">
+            <i class="fa fa-exclamation-triangle"></i>
+        </div>
+
+        <h3>@T.T("Fshij llogarinë")</h3>
+
+        <p>
+            @T.T("A jeni i sigurt që doni të fshini llogarinë tuaj?")
+            @T.T("Ky veprim është i pakthyeshëm dhe të gjitha")
+            @T.T("të dhënat tuaja do të humbasin").
+        </p>
+
+        <div class="modal-actions">
+
+            <form asp-action="DeleteMyAccount" method="post">
+                @Html.AntiForgeryToken()
+                <button type="submit" class="btn-danger-solid">
+                    @T.T("Po, fshije")
+                </button>
+            </form>
+
+            <button class="btn-cancel-c" onclick="closeDeleteAccountModal()">
+                @T.T("Anulo")
+            </button>
+
+        </div>
+    </div>
+</div>

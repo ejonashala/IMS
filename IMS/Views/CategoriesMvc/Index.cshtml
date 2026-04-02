@@ -1,0 +1,112 @@
+﻿@model List<IMS.Models.Category>
+@using IMS.Services.Interfaces
+@inject ITranslationService T
+
+@{
+    ViewData["Title"] = "Kategoritë";
+    Layout = "_DashboardLayout";
+}
+
+<link rel="stylesheet" href="~/css/categories.css" asp-append-version="true" />
+
+<h1>@T.T("Kategoritë")</h1>
+
+<div class="categories-toolbar">
+
+    <button type="button"
+            class="add-category-btn"
+            onclick="openCrudModal('/CategoriesMvc/Create')">
+        <i class="fa fa-plus"></i>
+        @T.T("Shto Kategori")
+    </button>
+
+    <form asp-action="Index"
+          method="get"
+          style="margin-left:auto; display:flex; gap:10px; align-items:center;">
+
+        <input type="text"
+               name="search"
+               value="@ViewBag.Search"
+               placeholder="Kërko kategori..."
+               class="search-input" />
+
+        <button type="submit" class="search-btn">
+            <i class="fa fa-search"></i>
+            @T.T("Search")
+        </button>
+
+    </form>
+
+</div>
+
+
+<div class="table-card">
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>@T.T("Emri")</th>
+                <th>@T.T("Produkte")</th>
+                <th class="actions-col">@T.T("Veprimet")</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var c in Model)
+            {
+                <tr>
+                    <td>@c.Id</td>
+                    <td>@c.Name</td>
+                    <td>@(c.Products?.Count() ?? 0)</td>
+                    <td>
+                    <div class="actions">
+
+                            <button type="button"
+                                    class="table-btn btn-edit"
+                                    onclick="openCrudModal('/CategoriesMvc/Edit/@c.Id')">
+                                <i class="fa fa-edit"></i>
+                                @T.T("Edit")
+                            </button>
+
+                            <button type="button"
+                                    class="table-btn btn-delete"
+                                    onclick="openCrudModal('/CategoriesMvc/Delete/@c.Id')">
+                                <i class="fa fa-trash"></i>
+                                @T.T("Delete")
+                            </button>
+                    </div>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+<!-- CRUD MODAL -->
+<div id="crudModal" class="photo-modal-overlay" style="display:none;">
+    <div class="photo-modal">
+
+        <button class="modal-close" onclick="closeCrudModal()">×</button>
+
+        <div id="crudModalContent"></div>
+
+    </div>
+</div>
+
+<div id="errorDialogOverlay" class="error-overlay" style="display:none;">
+    <div class="error-dialog">
+
+        <div class="error-icon">
+            <i class="fa fa-exclamation-triangle"></i>
+        </div>
+
+        <h3>@T.T("Veprimi nuk u krye")</h3>
+
+        <p id="errorDialogMessage"></p>
+
+        <div class="dialog-actions">
+            <button class="btn primary" onclick="closeErrorDialog()">OK</button>
+        </div>
+
+    </div>
+</div>
+

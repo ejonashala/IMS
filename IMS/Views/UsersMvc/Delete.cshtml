@@ -1,0 +1,36 @@
+﻿@model IMS.Models.User
+@using IMS.Services.Interfaces
+@inject ITranslationService T
+
+<div class="simple-form" style="max-width:420px;">
+    <p>@T.T("A je i sigurt që dëshiron ta fshish këtë përdorues")?</p>
+
+    <strong>@Model.Name (@Model.Email)</strong>
+
+
+    @if (ViewBag.IsSelfDelete == true)
+    {
+        <div class="warning-box">
+            ⚠️ <strong>@T.T("Kujdes")!</strong><br />
+            @T.T("Kjo është llogarija me të cilën je aktualisht i loguar.")
+            <br />
+            @T.T("Pas fshirjes do të bëhet") <b>@T.T("logout automatik")</b>
+            @T.T("dhe kjo llogari nuk do të ekzistojë më.")
+        </div>
+    }
+
+    <form asp-action="Delete" method="post" onsubmit="submitCrudForm(this); return false;">
+        <input type="hidden" asp-for="Id" />
+
+        <div class="form-actions">
+            <button type="button"
+                    class="btn-cancel"
+                    onclick="closeCrudModal()">
+                @T.T("Anulo")
+            </button>
+
+            <button type="submit" class="btn-save">@T.T("Fshi")</button>
+        </div>
+    </form>
+</div>
+        

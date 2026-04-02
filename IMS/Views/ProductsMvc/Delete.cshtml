@@ -1,0 +1,35 @@
+﻿@model IMS.Models.Product
+@using IMS.Services.Interfaces
+@inject ITranslationService T
+
+<div class="simple-form" style="max-width:520px;">
+    <p>
+        @T.T("A je i sigurt që dëshiron ta fshish këtë produkt?")
+    </p>
+
+    <div style="margin:16px 0;">
+        <strong>@Model.Name</strong><br />
+        <small style="color:#6b7280;">
+            @T.T("Kategoria"): @Model.Category?.Name
+        </small>
+    </div>
+
+    <form asp-action="Delete" method="post" onsubmit="submitCrudForm(this); return false;">
+        <input type="hidden" asp-for="Id" />
+
+        <div class="form-actions">
+            <button type="button"
+                    class="btn-cancel"
+                    onclick="closeCrudModal()">
+                @T.T("Anulo")
+            </button>
+
+            <button type="submit" class="btn-save">
+                @T.T("Fshi Produktin")
+            </button>
+        </div>
+    </form>
+</div>
+
+
+

@@ -1,0 +1,120 @@
+﻿@model IMS.Models.ViewModels.DashboardViewModel
+@using IMS.Services.Interfaces
+@using System.Text.Json
+@inject ITranslationService T
+
+@{
+    ViewData["Title"] = "Dashboard";
+    Layout = "_DashboardLayout";
+}
+
+<div class="content-section">
+    <div class="page-header">
+        <h2>@T.T("dashboard")</h2>
+        <p>@T.T("dashboard_summary")</p>
+    </div>
+
+    <div class="cards">
+        <div class="card">
+            <h3>@Model.TotalProducts</h3>
+            <p>@T.T("total_products")</p>
+        </div>
+
+        <div class="card">
+            <h3>@Model.TotalUsers</h3>
+            <p>@T.T("active_users")</p>
+        </div>
+
+        <div class="card">
+            <h3>@Model.LowStock</h3>
+            <p>@T.T("low_stock")</p>
+        </div>
+
+        <div class="card">
+            <h3>@Model.ProductsLast24Hours</h3>
+            <p>@T.T("recent_products")</p>
+        </div>
+    </div>
+
+    <div class="cards chart-row" id="chartDashboardWrapper">
+        <canvas id="chartDashboard" height="120"></canvas>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <script>
+        const ctx = document.getElementById("chartDashboard");
+
+        const isDark = document.body.classList.contains("dark-mode");
+
+        // Theme-aware colors
+        const textColor = isDark ? "#e6e6ea" : "#374151";
+        const gridColor = isDark ? "#2b2c32" : "#e5e7eb";
+        const barColor = isDark
+            ? "rgba(236, 110, 147, 0.75)"   // pink soft (dark)
+            : "rgba(147, 197, 253, 0.9)";   // blue soft (light)
+
+        new Chart(ctx, {
+            type: "bar",
+            data: {
+                    labels: [
+                        @Html.Raw(JsonSerializer.Serialize(T.T("products"))),
+                        @Html.Raw(JsonSerializer.Serialize(T.T("users"))),
+                        @Html.Raw(JsonSerializer.Serialize(T.T("products_last_24h")))
+                    ],
+                datasets: [{
+                    label: @Html.Raw(JsonSerializer.Serialize(T.T("statistics"))),
+                    data: [
+                        @Model.TotalProducts,
+                        @Model.TotalUsers,
+                        @Model.ProductsLast24Hours
+                    ],
+                    backgroundColor: barColor,
+                    borderRadius: 10
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: {
+                        labels: {
+                            color: textColor
+                        }
+                    }
+                },
+                scales: {
+                    x: {
+                        ticks: {
+                            color: textColor
+                        },
+                        grid: {
+                            color: gridColor
+                        }
+                    },
+                    y: {
+                        ticks: {
+                            color: textColor
+                        },
+                        grid: {
+                            color: gridColor
+                        }
+                    }
+                }
+            }
+        });
+
+        function previewProfileImage(input) {
+            if (input.files && input.files[0]) {
+                const reader = new FileReader();
+                reader.onload = function (e) {
+                    const img = document.getElementById("profileImage");
+                    if (img) img.src = e.target.result;
+                };
+                reader.readAsDataURL(input.files[0]);
+            }
+        }
+    </script>
+}
+

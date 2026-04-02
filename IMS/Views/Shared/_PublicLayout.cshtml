@@ -1,0 +1,39 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>@ViewData["Title"]</title>
+
+    <!-- CSS vetëm për faqe publike -->
+    <link rel="stylesheet" href="~/css/index.css" asp-append-version="true" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css" />
+
+
+    @RenderSection("Styles", required: false)
+</head>
+<body>
+
+    @RenderBody()
+
+    <!-- Footer (vetëm për faqet publike) -->
+    <div class="footer">
+        <div class="homepageContainer">
+
+            <a asp-controller="Home" asp-action="Help" asp-fragment="contact">Contact</a>
+            <a asp-controller="Home" asp-action="Help" asp-fragment="download">Download</a>
+            <a asp-controller="Home" asp-action="Help" asp-fragment="press">Press</a>
+
+            <a href="mailto:support@ims.com">Email</a>
+
+            <a asp-controller="Home" asp-action="Help" asp-fragment="support">Support</a>
+            <a asp-controller="Home" asp-action="Help" asp-fragment="privacy">Privacy Policy</a>
+
+        </div>
+    </div>
+
+
+    @RenderSection("Scripts", required: false)
+</body>
+</html>

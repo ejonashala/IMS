@@ -1,0 +1,101 @@
+﻿@model List<IMS.Models.User>
+@using IMS.Services.Interfaces
+@inject ITranslationService T
+
+@{
+    ViewData["Title"] = "Users";
+    Layout = "_DashboardLayout";
+}
+
+<link rel="stylesheet" href="~/css/users.css" asp-append-version="true" />
+
+<h1>@T.T("Përdoruesit")</h1>
+
+<div class="users-toolbar">
+
+    <form asp-action="Index"
+          method="get"
+          style="margin-left:auto; display:flex; gap:10px; align-items:center;">
+
+        <input type="text"
+               name="search"
+               value="@ViewBag.Search"
+               placeholder="Kërko përdorues..."
+               class="search-input" />
+
+        <button type="submit" class="search-btn">
+            <i class="fa fa-search"></i>
+            @T.T("Search")
+        </button>
+
+    </form>
+
+</div>
+
+<div class="table-card">
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>@T.T("Emri")</th>
+                <th>Email</th>
+                <th class="actions-col">@T.T("Veprimet")</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var u in Model)
+            {
+                <tr>
+                    <td>@u.Id</td>
+                    <td>@u.Name</td>
+                    <td>@u.Email</td>
+                    <td>
+                    <div class="actions">
+                            <button type="button"
+                                    class="table-btn btn-edit"
+                                    onclick="openCrudModal('/UsersMvc/Edit/@u.Id')">
+                                <i class="fa fa-edit"></i>
+                                @T.T("Edit")
+                            </button>
+
+                            <button type="button"
+                                    class="table-btn btn-delete"
+                                    onclick="openCrudModal('/UsersMvc/Delete/@u.Id')">
+                                <i class="fa fa-trash"></i>
+                                @T.T("Delete")
+                            </button>
+                    </div>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+
+
+<!-- CRUD MODAL -->
+<div id="crudModal" class="photo-modal-overlay" style="display:none;">
+    <div class="photo-modal">
+        <button class="modal-close" onclick="closeCrudModal()">×</button>
+        <div id="crudModalContent"></div>
+    </div>
+</div>
+
+<div id="errorDialogOverlay" class="error-overlay" style="display:none;">
+    <div class="error-dialog">
+
+        <div class="error-icon">
+            <i class="fa fa-circle-exclamation"></i>
+        </div>
+
+        <h3>@T.T("Veprim i rrezikshëm")</h3>
+
+        <p id="errorDialogMessage"></p>
+
+        <div class="dialog-actions">
+            <button class="btn primary" onclick="closeErrorDialog()">OK</button>
+        </div>
+
+    </div>
+</div>

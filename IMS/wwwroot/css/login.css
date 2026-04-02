@@ -1,0 +1,231 @@
+/* ===== GENERAL ==== */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: linear-gradient(to right, #f685a2, #f8a4b9);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    margin: 0;
+}
+
+/* ===== CONTAINER ===== */
+.login-container {
+    width: 100%;
+    max-width: 420px;
+    padding: 0px;
+}
+
+.login-box {
+    background: #fff;
+    border-radius: 15px;
+    padding: 40px 30px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    text-align: center;
+    animation: fadeIn 0.6s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* ===== HEADER ===== */
+.login-header h1 {
+    color: #f685a2;
+    font-size: 48px;
+    margin-bottom: 5px;
+}
+
+.login-header p {
+    color: #999;
+    font-size: 18px;
+    margin-bottom: 30px;
+}
+
+/* ===== FORM ELEMENTS ===== */
+.input-group {
+    text-align: left;
+    margin-bottom: 20px;
+}
+
+.input-group label {
+    display: block;
+    font-weight: bold;
+    color: #555;
+    margin-bottom: 8px;
+    font-size: 15px;
+}
+
+.input-group i {
+    margin-right: 6px;
+    color: #f685a2;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #ccc;
+    border-radius: 10px;
+    font-size: 15px;
+    transition: all 0.3s ease;
+}
+
+.input-group input:focus {
+    border-color: #f685a2;
+    box-shadow: 0 0 6px rgba(246, 133, 162, 0.4);
+    outline: none;
+}
+
+/* ===== BUTTON ===== */
+.login-btn {
+    background: #f685a2;
+    color: #fff;
+    border: none;
+    padding: 12px;
+    width: 100%;
+    border-radius: 10px;
+    font-size: 17px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.3s ease;
+    margin-top: 10px;
+}
+
+.login-btn:hover {
+    background: #f8a4b9;
+}
+
+/* ===== FOOTER ===== */
+.login-footer {
+    margin-top: 20px;
+    font-size: 14px;
+    color: #666;
+}
+
+.login-footer a {
+    color: #f685a2;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.login-footer a:hover {
+    text-decoration: underline;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 480px) {
+    .login-box {
+        padding: 30px 20px;
+    }
+
+    .login-header h1 {
+        font-size: 36px;
+    }
+
+    .login-header p {
+        font-size: 16px;
+    }
+}
+/* për linkët poshtë formës */
+.login-footer a {
+  color: #f685a2;
+  font-weight: 600;
+  text-decoration: none;
+}
+.login-footer a:hover { text-decoration: underline; }
+
+
+.signup-link {
+    margin-top: 15px;
+    font-size: 14px;
+    color: #666;
+}
+
+.signup-link a {
+    color: #f685a2;
+    font-weight: 600;
+}
+
+.signup-link a:hover {
+    text-decoration: underline;
+}
+
+/* hide or see password */
+.password-box {
+    position: relative;
+    width: 100%;
+}
+
+    .password-box input {
+        width: 100%;
+        padding: 12px 40px 12px 14px !important;
+        border-radius: 10px;
+        box-sizing: border-box;
+    }
+
+.eye-toggle {
+    position: absolute;
+    top: 50%;
+    right: 12px;
+    transform: translateY(-50%);
+    cursor: pointer;
+    font-size: 18px;
+    color: #888;
+    z-index: 10;
+}
+
+    .eye-toggle:hover {
+        color: #333;
+    }
+
+
+/* ===== LOGIN ERROR MESSAGE ===== */
+
+.login-error {
+    color: #dc2626;
+    font-size: 14px;
+    font-weight: 500;
+    margin-top: 8px;
+    background: none !important;
+    border: none !important;
+    padding: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+}
+
+.password-box + .settings-error,
+.password-box + .settings-success {
+    max-width: 360px; 
+    margin-left: 0;
+}
+
+.text-danger {
+    color: #dc2626;
+    font-size: 13px;
+    margin-top: 4px;
+    display: block;
+}
+
+.login-error {
+    margin: 10px 0 14px;
+    text-align: center;
+}
+
+    .login-error ul {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+    }
+
+    .login-error li {
+        color: #e53935;
+        font-size: 14px;
+        font-weight: 500;
+    }

@@ -1,0 +1,136 @@
+﻿@{
+    ViewData["Title"] = "IMS Homepage";
+    Layout = "_PublicLayout";
+}
+
+<!-- Header -->
+<div class="header">
+    <div class="homepageContainerLogin" id="headerAction"></div>
+</div>
+
+<!-- Banner -->
+<div class="banner">
+    <div class="homepageContainer">
+        <div class="bannerHeader">
+            <h1>IMS</h1>
+            <p>Inventory Management System</p>
+        </div>
+        <p class="bannerTagline">
+            Track your inventory in real-time, reduce waste, and make data-driven decisions with our smart management tools.
+        </p>
+        <div class="bannerIcons">
+            <a href="https://www.apple.com/app-store/" target="_blank"><i class="fa fa-apple" aria-hidden="true"></i></a>
+            <a href="https://play.google.com/" target="_blank"><i class="fa fa-android" aria-hidden="true"></i></a>
+            <a href="https://www.microsoft.com/store/apps" target="_blank"><i class="fa fa-windows" aria-hidden="true"></i></a>
+        </div>
+    </div>
+</div>
+
+<!-- Features -->
+<div class="homepageContainer">
+    <div class="homepageFeatures">
+        <div class="homepageFeature">
+            <span class="featureIcon"><i class="fa fa-gear"></i></span>
+            <h3 class="featureTitle">Customizable Dashboard</h3>
+            <p class="featureDescription">
+                Personalize your workspace to match your business needs. Adjust modules, set 
+                alerts, and track only what matters most to you.
+            </p>
+        </div>
+
+        <div class="homepageFeature">
+            <span class="featureIcon"><i class="fa fa-star"></i></span>
+            <h3 class="featureTitle">User-Friendly Interface</h3>
+            <p class="featureDescription">
+                A clean, intuitive design ensures fast onboarding and smooth day-to-day operations for all employees.
+            </p>
+        </div>
+
+        <div class="homepageFeature">
+            <span class="featureIcon"><i class="fa fa-globe"></i></span>
+            <h3 class="featureTitle">Accessible Anywhere</h3>
+            <p class="featureDescription">
+                Manage your inventory from any device — desktop, tablet, or mobile. Stay connected no matter where you are.
+            </p>
+        </div>
+    </div>
+</div>
+
+<!-- Notify Section -->
+<div class="homepageNotified">
+    <div class="homepageContainer">
+        <div class="homepageNotifiedContainer">
+            <div class="emailForm">
+                <h3>Get Notified Of Any Updates!</h3>
+                <p>
+                    Subscribe to receive alerts about system updates, new features, and important announcements.
+                </p>
+                <form id="notifyForm">
+                    <div class="formContainer">
+                        <input id="notifyEmail" type="email" placeholder="Email Address" required />
+                        <button type="submit">Notify</button>
+                    </div>
+                </form>
+                <p id="notifyMessage" style="color: green; font-weight: bold; margin-top: 10px;"></p>
+            </div>
+
+            <div class="video">
+                <iframe width="560"
+                        height="315"
+                        src="https://www.youtube.com/embed/E9FfZ8goVTQ?si=0FL3ETtaeSZ3qoan"
+                        title="YouTube video player"
+                        frameborder="0"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                        allowfullscreen>
+                </iframe>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Socials -->
+<div class="socials">
+    <div class="homepageContainer">
+        <h3 class="socialHeader">Say Hi & Get in Touch</h3>
+        <p class="socialText">
+            Follow us and stay up to date with the latest inventory management insights and tips.
+        </p>
+        <div class="socialIconsContainer">
+            <a href="https://twitter.com/" target="_blank"><i class="fa fa-twitter"></i></a>
+            <a href="https://facebook.com/" target="_blank"><i class="fa fa-facebook"></i></a>
+            <a href="https://pinterest.com/" target="_blank"><i class="fa fa-pinterest"></i></a>
+            <a href="https://plus.google.com/" target="_blank"><i class="fa fa-google-plus"></i></a>
+            <a href="https://linkedin.com/" target="_blank"><i class="fa fa-linkedin"></i></a>
+            <a href="https://youtube.com/" target="_blank"><i class="fa fa-youtube"></i></a>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        // Header login/dashboard button
+        document.addEventListener("DOMContentLoaded", function () {
+            const header = document.getElementById("headerAction");
+            const isLoggedIn = localStorage.getItem("isLoggedIn");
+
+            if (isLoggedIn === "true") {
+                // ndrysho këto URL sipas routing tënd nëse duhen
+                header.innerHTML = '<a href="/Dashboard">Dashboard</a>';
+            } else {
+                header.innerHTML = '<a href="/Account/Login">Log In</a>';
+            }
+
+            // Notify form
+            document.getElementById("notifyForm").addEventListener("submit", function (e) {
+                e.preventDefault();
+                const email = document.getElementById("notifyEmail").value;
+                const message = document.getElementById("notifyMessage");
+
+                setTimeout(() => {
+                    message.textContent = `Thank you! Notifications will be sent to ${email}.`;
+                    document.getElementById("notifyEmail").value = "";
+                }, 1000);
+            });
+        });
+    </script>
+}

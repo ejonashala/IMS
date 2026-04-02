@@ -1,0 +1,114 @@
+﻿@model List<IMS.Models.Product>
+@using IMS.Services.Interfaces
+@inject ITranslationService T
+
+@{
+    ViewData["Title"] = "Products";
+    Layout = "_DashboardLayout";
+}
+
+<link rel="stylesheet" href="~/css/products.css" asp-append-version="true" />
+
+
+<h1>@T.T("Produktet")</h1>
+
+<div class="products-toolbar" style="display:flex; align-items:center; gap:12px;">
+
+    <button type="button"
+            class="add-product-btn"
+            onclick="openCrudModal('/ProductsMvc/Create')">
+        <i class="fa fa-plus"></i>
+        @T.T("Shto Produkt")
+    </button>
+
+    <form asp-action="Index"
+          method="get"
+          style="margin-left:auto; display:flex; gap:10px; align-items:center;">
+
+        <input type="text"
+               name="search"
+               value="@ViewBag.Search"
+               placeholder="Kërko produkte..."
+               class="search-input" />
+
+        <button type="submit" class="search-btn">
+            <i class="fa fa-search"></i>
+            @T.T("Search")
+        </button>
+
+    </form>
+
+</div>
+
+
+<div class="table-card">
+    <table>
+        <thead>
+            <tr>
+                <th>@T.T("Image")</th>
+                <th>@T.T("Emri")</th>
+                <th>@T.T("Kategoria")</th>
+                <th>@T.T("Çmimi")</th>
+                <th>@T.T("Stoku")</th>
+                <th class="actions-col">@T.T("Veprimet")</th>
+            </tr>
+            </thead>
+
+        <tbody>
+            @foreach (var p in Model)
+                {
+                    <tr>
+                        <td>
+                        @if (string.IsNullOrEmpty(p.ImageUrl))
+                        {
+                            <img src="/images/products/no-image.png"
+                                 class="product-thumb"
+                                 alt="No image" />
+                        }
+                        else
+                        {
+                            <img src="@p.ImageUrl"
+                                 class="product-thumb"
+                                 alt="@p.Name" />
+                        }
+
+                        </td>
+                        <td>@p.Name</td>
+                        <td>@p.Category?.Name</td>
+                        <td>@p.Price €</td>
+                        <td>@p.Stock</td>
+                        <td>
+                        <div class="actions">
+
+                            <button type="button"
+                                    class="table-btn btn-edit"
+                                    onclick="openCrudModal('/ProductsMvc/Edit/@p.Id')">
+                                <i class="fa fa-edit"></i>
+                                @T.T("Edit")
+                            </button>
+
+                            <button type="button"
+                                    class="table-btn btn-delete"
+                                    onclick="openCrudModal('/ProductsMvc/Delete/@p.Id')">
+                                <i class="fa fa-trash"></i>
+                                @T.T("Delete")
+                            </button>
+
+                        </div>
+                        </td>
+                    </tr>
+                }
+        </tbody>
+    </table>
+</div>
+
+<!-- CRUD MODAL -->
+<div id="crudModal" class="photo-modal-overlay" style="display:none;">
+    <div class="photo-modal">
+
+        <button class="modal-close" onclick="closeCrudModal()">×</button>
+
+        <div id="crudModalContent"></div>
+
+    </div>
+</div>

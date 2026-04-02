@@ -1,0 +1,805 @@
+﻿/* ================= SETTINGS ================= */
+
+.settings-page {
+    max-width: 900px;
+}
+
+.settings-title {
+    font-size: 26px;
+    font-weight: 700;
+    margin-bottom: 18px;
+    color: #ec6e93;
+}
+
+.settings-tabs {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 22px;
+}
+
+    .settings-tabs .tab {
+        padding: 10px 18px;
+        border-radius: 999px;
+        border: 1px solid #f3c3d3;
+        color: #ec6e93;
+        text-decoration: none;
+        font-weight: 600;
+        transition: .2s;
+    }
+
+        .settings-tabs .tab.active,
+        .settings-tabs .tab:hover {
+            background: #ec6e93;
+            color: #fff;
+        }
+
+.settings-card {
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 26px;
+    box-shadow: 0 10px 30px rgba(0,0,0,.06);
+}
+
+.settings-form .form-group {
+    margin-bottom: 18px;
+}
+
+.settings-form label {
+    font-weight: 600;
+    color: #ec6e93;
+    margin-bottom: 6px;
+    display: block;
+}
+
+.settings-form input,
+.language-select {
+    width: 100%;
+    padding: 12px 14px;
+    border-radius: 12px;
+    border: 1px solid #d1d5db;
+}
+
+.settings-form small {
+    font-size: 13px;
+    color: #6b7280;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+}
+
+.btn-save {
+    background: #ec6e93;
+    color: #fff;
+    padding: 12px 26px;
+    border-radius: 14px;
+    border: none;
+    font-weight: 600;
+    margin-top: 10px;
+    cursor: pointer;
+}
+
+    .btn-save:hover {
+        opacity: .9;
+    }
+
+.theme-btn {
+    padding: 12px 20px;
+    border-radius: 14px;
+    border: 1px solid #e5e7eb;
+    background: #f9fafb;
+    font-weight: 600;
+    cursor: pointer;
+    margin-right: 12px;
+}
+
+/* ================= SETTINGS – PRODUCT STYLE ================= */
+
+.settings-page {
+    max-width: 880px;
+}
+
+/* Tabs si butona */
+.settings-tabs {
+    display: flex;
+    gap: 14px;
+    margin-bottom: 20px;
+}
+
+.settings-tab {
+    padding: 12px 26px;
+    border-radius: 14px;
+    font-weight: 600;
+    background: #f3f4f6;
+    color: #374151;
+    text-decoration: none;
+    border: 1px solid #e5e7eb;
+    transition: .2s ease;
+}
+
+    .settings-tab:hover {
+        background: #e5e7eb;
+    }
+
+    .settings-tab.active {
+        background: linear-gradient(135deg, #ec6e93, #f685a2);
+        color: #fff;
+        border: none;
+        box-shadow: 0 6px 16px rgba(236,110,147,0.35);
+    }
+
+/* Card – si Create/Edit Product */
+.settings-card {
+    background: #ffffff;
+    border-radius: 18px;
+    padding: 30px 32px;
+    box-shadow: 0 18px 40px rgba(15,23,42,0.08);
+    margin-bottom: 32px;
+}
+
+/* Tituj */
+.settings-section-title {
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 22px;
+    color: #111827;
+}
+
+/* Input-e – identike me produktet */
+.settings-form input,
+.settings-form select {
+    width: 100%;
+    padding: 14px 16px;
+    border-radius: 14px;
+    border: 1px solid #d1d5db;
+    font-size: 15px;
+}
+
+    .settings-form input:focus,
+    .settings-form select:focus {
+        outline: none;
+        border-color: #ec6e93;
+    }
+
+/* Ruaj */
+.settings-form .btn-save {
+    margin-top: 16px;
+}
+
+/* hide or see password */
+.password-box {
+    position: relative;
+    width: 100%;
+}
+
+    .password-box input {
+        width: 100%;
+        padding: 12px 40px 12px 14px !important;
+        border-radius: 10px;
+        box-sizing: border-box;
+    }
+
+.eye-toggle {
+    position: absolute;
+    top: 50%;
+    right: 12px;
+    transform: translateY(-50%);
+    cursor: pointer;
+    font-size: 18px;
+    color: #888;
+    z-index: 10;
+}
+
+    .eye-toggle:hover {
+        color: #333;
+    }
+
+
+/* ===== success dhe error mesazhet per password dhe emer ===== */
+
+.settings-success {
+    margin: 12px 0;
+    padding: 10px 12px;
+    border-radius: 12px;
+    background: #ecfdf5;
+    border: 1px solid #a7f3d0;
+    color: #065f46;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.settings-error {
+    margin: 12px 0;
+    padding: 10px 12px;
+    border-radius: 12px;
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    color: #991b1b;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+
+
+/* ===== SETTINGS – PASSWORD INPUT  ===== */
+
+.settings-form .password-box {
+    position: relative;
+    max-width: 360px; 
+}
+
+    .settings-form .password-box input {
+        width: 100%;
+        padding-right: 44px !important; 
+    }
+
+.settings-form .eye-toggle {
+    position: absolute;
+    top: 50%;
+    right: 14px;
+    transform: translateY(-50%);
+    cursor: pointer;
+    font-size: 16px;
+    color: #ec6e93; 
+}
+
+    .settings-form .eye-toggle:hover {
+        opacity: 0.85;
+    }
+
+.password-card {
+    width: 100%;
+    max-width: none;
+    padding: 34px 36px;
+    border-radius: 16px;
+    background: #fafafa;
+    border: 1px solid #f1f5f9;
+}
+
+/* Card i sigurisë */
+.settings-card-security {
+    margin-top: 32px;
+}
+
+/* Qendrim për password */
+.password-form {
+    max-width: 420px;
+    margin: 0 auto;
+}
+
+/* ================= PREFERENCES ================= */
+
+.preferences-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.preference-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 22px;
+    border-radius: 16px;
+    background: #f9fafb;
+    border: 1px solid #e5e7eb;
+}
+
+    .preference-card p {
+        margin: 4px 0 0;
+        font-size: 13px;
+        color: #6b7280;
+    }
+
+/* ===== LANGUAGE SELECT  ===== */
+
+.language-select {
+    width: 200px; 
+    max-width: 200px;
+    padding: 10px 14px;
+    border-radius: 12px;
+    border: 1px solid #d1d5db;
+    font-weight: 600;
+    background: #ffffff;
+    cursor: pointer;
+}
+
+.theme-toggle {
+    display: flex;
+    gap: 10px;
+}
+
+.theme-btn {
+    padding: 8px 18px;
+    border-radius: 999px;
+    border: 1px solid #e5e7eb;
+    background: #ffffff;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+    .theme-btn.active {
+        background: #ec6e93;
+        color: #ffffff;
+        border: none;
+    }
+
+.theme-btn-dark {
+    padding: 8px 18px;
+    border-radius: 999px;
+    border: 1px solid #e5e7eb;
+    background: #ffffff;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+    .theme-btn-dark.active {
+        background: linear-gradient(135deg, #ec6e93, #BA3858);
+        box-shadow: 0 3px 8px rgba(200,108,142,0.22);
+        color: #ffffff;
+        border: none;
+    }
+
+/* ===== PASSWORD 2-COLUMN LAYOUT ===== */
+
+.password-layout {
+    display: grid;
+    grid-template-columns: 1fr 0.9fr;
+    gap: 40px;
+    align-items: center;
+}
+
+/* right panel */
+.password-side {
+    background: linear-gradient(135deg, #fdf2f6, #fff);
+    border-radius: 20px;
+    padding: 32px;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.password-side-inner {
+    animation: fadeSlideIn .5s ease;
+}
+
+.password-side i {
+    font-size: 42px;
+    color: #ec6e93;
+    margin-bottom: 14px;
+}
+
+.password-side h4 {
+    font-size: 20px;
+    margin-bottom: 10px;
+    color: #111827;
+}
+
+.password-side p {
+    font-size: 14px;
+    color: #6b7280;
+    margin-bottom: 14px;
+}
+
+.password-side ul {
+    padding-left: 0;
+    list-style: none;
+}
+
+.password-side li {
+    font-size: 14px;
+    margin-bottom: 6px;
+    color: #374151;
+}
+
+/* animation */
+@keyframes fadeSlideIn {
+    from {
+        opacity: 0;
+        transform: translateX(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+
+/* ===== DELETE ACCOUNT ===== */
+
+.danger-zone {
+    border: 1px solid #fecaca;
+    background: linear-gradient(135deg, #fff5f5, #ffffff);
+}
+
+/* Header */
+.danger-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+}
+
+    .danger-header i {
+        font-size: 20px;
+        color: #dc2626;
+    }
+
+    .danger-header h3 {
+        font-size: 18px;
+        font-weight: 700;
+        color: #991b1b;
+        margin: 0;
+    }
+
+/* Text */
+.danger-text {
+    font-size: 14px;
+    color: #374151;
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+/* Actions */
+.danger-actions {
+    display: flex;
+    justify-content: flex-start;
+}
+
+/* Button – soft danger */
+.btn-danger-soft {
+    background: #fee2e2;
+    color: #991b1b;
+    border: 1px solid #fecaca;
+    padding: 10px 18px;
+    border-radius: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all .2s ease;
+}
+
+    .btn-danger-soft:hover {
+        background: #dc2626;
+        color: #ffffff;
+        box-shadow: 0 8px 20px rgba(220,38,38,0.25);
+    }
+
+
+/* ===== MODAL BASE ===== */
+
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.45);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+}
+
+    .modal-overlay.active {
+        display: flex;
+    }
+
+.modal-box {
+    background: #ffffff;
+    border-radius: 20px;
+    padding: 34px 36px;
+    max-width: 420px;
+    width: 100%;
+    position: relative;
+    box-shadow: 0 30px 80px rgba(0,0,0,0.25);
+    animation: modalFadeIn .25s ease;
+}
+
+/* Close */
+.modal-close {
+    position: absolute;
+    top: 16px;
+    right: 18px;
+    border: none;
+    background: none;
+    font-size: 22px;
+    cursor: pointer;
+    color: #9ca3af;
+}
+
+    .modal-close:hover {
+        color: #374151;
+    }
+
+/* Danger modal */
+.danger-modal h3 {
+    text-align: center;
+    font-size: 20px;
+    margin-bottom: 14px;
+    color: #991b1b;
+}
+
+.danger-modal p {
+    text-align: center;
+    font-size: 14px;
+    color: #374151;
+    line-height: 1.6;
+}
+
+/* Icon */
+.modal-icon {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 14px;
+}
+
+    .modal-icon i {
+        font-size: 36px;
+        color: #dc2626;
+    }
+
+/* Actions */
+.modal-actions {
+    display: flex;
+    justify-content: center;
+    gap: 14px;
+    margin-top: 26px;
+}
+
+.modal-actions button {
+    height: 42px;          /* e barabartë për të dy */
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+
+/* Buttons */
+.btn-danger-solid {
+    background: #dc2626;
+    color: #ffffff;
+    border: none;
+    padding: 10px 22px;
+    border-radius: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+    .btn-danger-solid:hover {
+        background: #b91c1c;
+    }
+
+
+.btn-cancel-c {
+    padding: 0 18px; 
+    min-width: unset !important;
+    width: auto !important; 
+    flex: 0 0 auto; 
+}
+
+    .btn-cancel-c:hover {
+        background: #e5e7eb;
+    }
+
+/* Animation */
+@keyframes modalFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px) scale(.98);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* ================= SETTINGS – DARK MODE OVERRIDES ================= */
+
+body.dark-mode .settings-card,
+body.dark-mode .password-card {
+    background: #1f2024;
+    border: 1px solid #2b2c30;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.35);
+}
+
+/* Tabs */
+body.dark-mode .settings-tabs .tab,
+body.dark-mode .settings-tab {
+    background: #23242a;
+    color: #d1d5db;
+    border: 1px solid #2f3036;
+}
+
+    body.dark-mode .settings-tabs .tab.active,
+    body.dark-mode .settings-tab.active {
+        background: linear-gradient(135deg, #E35680, #912742);
+        color: #ffffff;
+        border: none;
+        box-shadow: 0 6px 18px rgba(236,110,147,0.35);
+    }
+
+/* Inputs */
+body.dark-mode .settings-form input,
+body.dark-mode .settings-form select,
+body.dark-mode .language-select {
+    background: #18191d;
+    color: #e6e6ea;
+    border: 1px solid #2f3036;
+}
+
+    body.dark-mode .settings-form input::placeholder {
+        color: #9ca3af;
+    }
+
+    body.dark-mode .settings-form input:focus,
+    body.dark-mode .settings-form select:focus {
+        background: #1c1d22;
+        border-color: #ec6e93;
+    }
+
+/* Preferences cards */
+body.dark-mode .preference-card {
+    background: #23242a;
+    border: 1px solid #2f3036;
+}
+
+    body.dark-mode .preference-card p {
+        color: #9ca3af;
+    }
+
+/* Password side panel */
+body.dark-mode .password-side {
+    background: linear-gradient(135deg, #2B2D30, #000000);
+}
+
+    body.dark-mode .password-side h4,
+    body.dark-mode .password-side li {
+        color: #e6e6ea;
+    }
+
+    body.dark-mode .password-side p {
+        color: #9ca3af;
+    }
+
+/* ==== RESPONSIVE-MOBILE ==== */
+
+/* ===== SETTINGS TABS – FINAL OVERRIDE ===== */
+
+.settings-tabs {
+    flex-wrap: wrap;
+}
+
+.settings-tab {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 22px;
+    min-height: 42px;
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: 14px;
+    background: #f3f4f6;
+    color: #374151;
+    border: 1px solid #e5e7eb;
+    transition: background .2s ease, color .2s ease, box-shadow .2s ease;
+}
+
+    .settings-tab:hover {
+        background: #e5e7eb;
+    }
+
+    .settings-tab.active {
+        background: linear-gradient(135deg, #ec6e93, #f685a2);
+        color: #ffffff;
+        border: none;
+        box-shadow: 0 6px 16px rgba(236,110,147,0.35);
+    }
+
+
+/* ===== PASSWORD – MOBILE FIX ===== */
+
+@media (max-width: 900px) {
+    .password-layout {
+        grid-template-columns: 1fr;
+        gap: 28px;
+    }
+
+    .password-side {
+        order: -1; /* info sipër formës */
+    }
+}
+
+
+/* ===== PREFERENCES POLISH ===== */
+@media (max-width: 600px) {
+
+    .preference-card {
+        gap: 16px;
+    }
+
+        .preference-card strong {
+            font-size: 15px;
+        }
+
+        .preference-card p {
+            line-height: 1.4;
+        }
+
+    @media (max-width: 600px) {
+        .preference-card {
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        .language-select {
+            width: 100%;
+            max-width: 100%;
+        }
+    }
+
+}
+
+
+/* ===== DELETE ACCOUNT – DARK MODE ===== */
+
+body.dark-mode .danger-zone {
+    background: linear-gradient(135deg, #2a1d1f, #1f1f23);
+    border: 1px solid #3a1f24;
+}
+
+/* Header */
+body.dark-mode .danger-header i {
+    color: #f87171; /* red-400 */
+}
+
+body.dark-mode .danger-header h3 {
+    color: #fca5a5; /* red-300 */
+}
+
+/* Text */
+body.dark-mode .danger-text {
+    color: #e5e7eb; /* gray-200 */
+}
+
+/* Button – soft danger dark */
+body.dark-mode .btn-danger-soft {
+    background: #3a1f24;
+    color: #fca5a5;
+    border: 1px solid #7f1d1d;
+}
+
+    body.dark-mode .btn-danger-soft:hover {
+        background: #dc2626;
+        color: #ffffff;
+        box-shadow: 0 10px 28px rgba(220,38,38,0.45);
+    }
+
+/* ==== MODAL - DARK MODE ====*/
+body.dark-mode .modal-box {
+    background: #1f2024;
+    color: #e5e7eb;
+}
+
+body.dark-mode .danger-modal h3 {
+    color: #fca5a5;
+}
+
+body.dark-mode .danger-modal p {
+    color: #d1d5db;
+}
+
+body.dark-mode .modal-icon i {
+    color: #f87171;
+}
+
+body.dark-mode .btn-cancel-c {
+    background: #2b2c30;
+    border: 1px solid #3a3b40;
+    color: #e5e7eb;
+}
+
+    body.dark-mode .btn-cancel-c:hover {
+        background: #34353b;
+    }
